@@ -12,7 +12,7 @@
 //  PD6 ->  14
 //  PD7 ->  15
 unsigned long acquisition_rate = 10000-1000;
-static SPISettings mcpSettings(1000000, MSBFIRST, SPI_MODE0);
+static SPISettings mcpSettings(250000, MSBFIRST, SPI_MODE0);
 const uint8_t adc_cs_pins[] = {5, 6,  7, 3, 2};
 //const uint8_t adc_cs_pins[] = {2, 3,  6, 7 , 5};
 const uint8_t ledPin = 8;
@@ -25,6 +25,10 @@ void setup() {
   Serial.begin(115200);
   pinMode(8,OUTPUT);
   digitalWrite(ledPin, LOW);
+
+  pinMode(10, OUTPUT);   // Arduino pin 10 = PB2 on ATmega8
+  digitalWrite(10, HIGH);
+
   for( uint8_t i = 0; i < 5; ++i){
     digitalWrite(ledPin, HIGH);
     delay(10);
@@ -62,15 +66,6 @@ void loop() {
     }
 
     Serial.print('\n');
-    //  uint16_t val = readADC(adc_cs_pins[0]); 
-    // val = 500;
-    // uint8_t highByte = (val >> 8) & 0xFF;
-    // uint8_t lowByte  = val & 0xFF;
-
-    // Serial.write(highByte);
-    // Serial.write(lowByte);
-    // Serial.flush();
-
     
     digitalWrite(8, LOW);
 
